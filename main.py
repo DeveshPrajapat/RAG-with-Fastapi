@@ -72,9 +72,16 @@ parser = StrOutputParser()
 # Creating chain
 rag_chain = { "question": RunnablePassthrough(),"context": retriever | format_docs } | prompt | llm | parser  
 
-query = input("Input you query")
+# query = input("Input you query")
 
-response = rag_chain.invoke(query)
+# response = rag_chain.invoke(query)
 
-print(response)
+# print(response)
 
+
+# end point resgiter
+
+@app.post("/ask",response_model=AnswerResponse)
+def ask_question(req:QueryRequest):
+  answer = rag_chain.invoke(req.question)
+  return AnswerResponse(status="success 200",result = answer)
