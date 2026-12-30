@@ -1,0 +1,22 @@
+# Environment variables
+.env
+.env.*
+
+# Virtual environment
+project/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Git
+.git/
+
+# IDE
+.vscode/
+
+# Other
+.pytest_cache/
+.ipynb_checkpoints/
